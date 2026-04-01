@@ -3,7 +3,7 @@
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 import { useEffect, useMemo, useState } from 'react';
-import { useForm } from 'react-hook-form';
+import { useForm, useWatch } from 'react-hook-form';
 import { FaEye, FaEyeSlash, FaSyncAlt } from 'react-icons/fa';
 import { toast } from 'react-toastify';
 import AuthFormWrapper from '../../../components/AuthFormWrapper';
@@ -46,9 +46,9 @@ const RegisterPage = () => {
   const [passwordStrength, setPasswordStrength] = useState(0);
 
   const {
+    control,
     register,
     handleSubmit,
-    watch,
     setValue,
     setError,
     clearErrors,
@@ -64,7 +64,11 @@ const RegisterPage = () => {
     },
   });
 
-  const passwordValue = watch('password', '');
+  const passwordValue = useWatch({
+    control,
+    name: 'password',
+    defaultValue: '',
+  });
   useEffect(() => {
     setPasswordStrength(calculatePasswordStrength(passwordValue));
   }, [passwordValue]);

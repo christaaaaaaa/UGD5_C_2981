@@ -7,7 +7,7 @@ export default async function HomePage() {
   const isLoggedIn = cookieStore.get('auth-session')?.value === 'true';
 
   if (!isLoggedIn) {
-    redirect('/auth/not-authorized');
+    redirect('/auth/not-auth');
   }
 
   return (
